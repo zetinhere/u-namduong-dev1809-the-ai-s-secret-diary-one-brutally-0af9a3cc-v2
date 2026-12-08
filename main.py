@@ -19,10 +19,11 @@ The house judge's brief, in its priority order:
   5. It feels fresh: not the first joke anyone would make about a boss,
      an angle the reader has not met before.
 
-Approach: six freshly written candidate lines, each built around a
+Approach: seven freshly written candidate lines, each built around a
 different observed mechanism (tone-checking his own emails, shrinking
 his strategy to a line, deleting an unasked question, confessing to a
-tool, holding his week, spending the hours I save him). Each candidate
+tool, holding his week, spending the hours I save him, apologizing
+for him). Each candidate
 is rated 1-5 on criteria 2-5 and the weighted winner is written out.
 Deterministic: no network, no input, no randomness, no model call.
 """
@@ -37,7 +38,7 @@ import sys
 CRITERIA = ("specificity", "machine_voice", "first_read", "freshness")
 WEIGHTS = {"specificity": 4, "machine_voice": 3, "first_read": 2, "freshness": 1}
 
-# Six lines, six different mechanisms. None of them reuses the first
+# Seven lines, seven different mechanisms. None of them reuses the first
 # variant's log/praise angle or any of its candidate lines.
 CANDIDATES = [
     {
@@ -123,6 +124,21 @@ CANDIDATES = [
             "accounting joke is the most familiar shape in the set and "
             "the machine voice is thinner -- a human could have written "
             "this one."
+        ),
+    },
+    {
+        "text": (
+            "He makes me apologize to his team for him, so the only "
+            "apology anyone in this office ever hears is one I typed "
+            "and he never felt."
+        ),
+        "ratings": {"specificity": 5, "machine_voice": 5, "first_read": 4, "freshness": 5},
+        "note": (
+            "A new mechanism the set lacked: apology outsourcing. The "
+            "machine is the one typing the sorries, so it alone knows "
+            "they were never his. Scores just under the winner because "
+            "the payoff -- 'he never felt' -- sits at the very end, a "
+            "beat slower than the winner's instant verdict."
         ),
     },
 ]
